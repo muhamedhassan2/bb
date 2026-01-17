@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basbosa's Birthday 🎂</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffe5ec, #ffd6a5 40%, #fdffb6 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: white;
+      max-width: 980px;
+      width: 95%;
+      border-radius: 28px;
+      padding: 44px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+      position: relative;
+    }
+
+    .confetti {
+      position: absolute;
+      inset: -70px 0 auto 0;
+      height: 280px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 8% 20%, #ff595e 5px, transparent 6px),
+        radial-gradient(circle at 28% 45%, #ffca3a 5px, transparent 6px),
+        radial-gradient(circle at 50% 12%, #8ac926 5px, transparent 6px),
+        radial-gradient(circle at 72% 30%, #1982c4 5px, transparent 6px),
+        radial-gradient(circle at 92% 18%, #6a4c93 5px, transparent 6px);
+      background-size: 140px 140px;
+      opacity: 0.9;
+      animation: float 10s linear infinite;
+    }
+
+    @keyframes float { from { background-position: 0 0; } to { background-position: 140px 300px; } }
+
+    h1 {
+      font-size: 3.4rem;
+      text-align: center;
+      color: #ff595e;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+      animation: glow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%,100% { text-shadow: 0 0 0 rgba(255,89,94,0.0); }
+      50% { text-shadow: 0 0 22px rgba(255,89,94,0.45); }
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 1.25rem;
+      color: #6a4c93;
+      margin-bottom: 28px;
+    }
+
+    .subtitle small { display:block; margin-top:6px; color:#888; font-size:0.95rem; }
+
+    .section { margin-bottom: 36px; }
+    .section h3 { color: #1982c4; margin-bottom: 12px; }
+    .section p { line-height: 1.95; font-size: 1.1rem; }
+
+    .date {
+      text-align: center;
+      font-size: 1.7rem;
+      margin: 30px 0;
+      color: #8ac926;
+      font-weight: bold;
+    }
+
+    .surprises {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .surprise-btn {
+      background: linear-gradient(135deg, #ff595e, #ffca3a);
+      border: none;
+      border-radius: 22px;
+      padding: 24px;
+      color: white;
+      font-size: 1.08rem;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.22);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .surprise-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 20px 36px rgba(0,0,0,0.28); }
+
+    .hidden-message {
+      display: none;
+      margin-top: 20px;
+      padding: 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff1f2, #fff8e1);
+      color: #6a4c93;
+      font-size: 1.12rem;
+      text-align: center;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none;} }
+
+    .final-message {
+      display: none;
+      margin-top: 26px;
+      padding: 26px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #e7f5ff, #f1faff);
+      color: #1982c4;
+      text-align: center;
+      font-size: 1.15rem;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #6a4c93;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 18px;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 38px;
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    footer strong { color: #ff595e; }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_1b7b2b6f2b.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+  <div class="card">
+    <div class="confetti"></div>
+
+    <h1>Basbosa's Birthday 🎂</h1>
+    <div class="subtitle">
+      i don't know what i say, but i say love u with my way 💖
+      <small>مش دايمًا بعرف أتكلم… بس دايمًا بعرف أفتكر</small>
+    </div>
+
+    <div class="section">
+      <p>
+        This page is only about one thing: <strong>you</strong>, Basbosa.
+        Not the past, not promises, not explanations.
+        Just a quiet way of saying that your presence still matters,
+        and that your smile is something worth celebrating.
+        <br/><br/>
+        الصفحة دي مش علشان ترجع حاجة،
+        ولا تفتح كلام.
+        دي بس علشان يومك يكون أدفى شوية.
+      </p>
+    </div>
+
+    <div class="date">🎉 Birthday Date: 19 / 1 / 2006 🎉</div>
+
+    <div class="section">
+      <h3>From my heart, gently</h3>
+      <p>
+        I care in quiet ways.
+        I remember dates, smiles, and small details.
+        Even when I stay silent, the intention is always kindness.
+        <br/><br/>
+        أنا يمكن أكون ساكت،
+        بس قلبي دايمًا بيحاول يفرّحك…
+        حتى من غير ما تاخدي بالك.
+      </p>
+    </div>
+
+    <div class="section">
+      <h3>Little surprises for you 💝</h3>
+      <div class="surprises">
+        <button class="surprise-btn" onclick="showMsg(1)">🎁 A Thought</button>
+        <button class="surprise-btn" onclick="showMsg(2)">🎈 A Wish</button>
+        <button class="surprise-btn" onclick="showMsg(3)">🤍 Care</button>
+        <button class="surprise-btn" onclick="showMsg(4)">✨ Soft Secret</button>
+      </div>
+
+      <div class="hidden-message" id="msg1">
+        You have a calm energy that makes people feel safe.
+        That is rare. And beautiful.
+      </div>
+      <div class="hidden-message" id="msg2">
+        I wish you days that smile back at you,
+        and nights that feel peaceful and light.
+      </div>
+      <div class="hidden-message" id="msg3">
+        This is not about love or labels.
+        It’s about respect, care, and wishing you well.
+      </div>
+      <div class="hidden-message" id="msg4">
+        Some people stay important
+        without needing to be close.
+      </div>
+
+      <div class="final-message" id="finalMsg">
+        If today felt a little warmer,
+        then this page did its job 🤍
+      </div>
+    </div>
+
+    <footer>
+      Made with care by <strong>someone who still remembers</strong> 🌷
+    </footer>
+  </div>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    let playing = false;
+    function toggleMusic(){ playing ? music.pause() : music.play(); playing = !playing; }
+
+    function showMsg(num){
+      document.querySelectorAll('.hidden-message').forEach(m=>m.style.display='none');
+      document.getElementById('msg'+num).style.display='block';
+    }
+
+    // final soft surprise after staying
+    setTimeout(()=>{
+      document.getElementById('finalMsg').style.display='block';
+    }, 18000);
+  </script>
+
+</body>
+</html>
